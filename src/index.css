@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+html, body{
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+@layer utilities {
+
+  @keyframes blink{
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+
+  @keyframes loading{
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
+  .animate-loading-bar {
+    animation: loading 0.8s ease infinite;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Full-height sections */
+.scroll-section {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Optional: Disable default scrollbar */
+html {
+  color-scheme: light !important; /* the design is light only */
+  color: #111827;
+  background: #fff;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Optional: Navigation dots indicator */
+.nav-dots {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+}
+
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 10px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-dot.active {
+  background: white;
+  transform: scale(1.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Glass look shared by every cube */
+.mini-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: tumble 26s linear infinite;
+  transform: rotateX(-28deg) rotateY(38deg);
+}
+.mini-cube i {
+  position: absolute;
+  inset: 0;
+  border-radius: 14%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.38), rgba(129, 140, 248, 0.24) 55%, rgba(244, 114, 182, 0.3));
+}
+.mini-cube i:nth-child(1) { transform: translateZ(var(--half)); }
+.mini-cube i:nth-child(2) { transform: rotateY(90deg) translateZ(var(--half)); }
+.mini-cube i:nth-child(3) { transform: rotateY(180deg) translateZ(var(--half)); }
+.mini-cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(var(--half)); }
+.mini-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(var(--half)); }
+.mini-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(var(--half)); }
+@keyframes tumble {
+  from { transform: rotateX(-28deg) rotateY(38deg); }
+  to { transform: rotateX(332deg) rotateY(398deg); }
+}
+
+/* Soft colour behind the hero and contact sections */
+.aurora {
+  background:
+    radial-gradient(42% 52% at 76% 44%, rgba(56, 189, 248, 0.34), transparent),
+    radial-gradient(34% 44% at 93% 74%, rgba(168, 85, 247, 0.2), transparent),
+    radial-gradient(32% 42% at 58% 88%, rgba(244, 114, 182, 0.2), transparent),
+    radial-gradient(38% 46% at 4% 6%, rgba(129, 140, 248, 0.18), transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+
+/* Colour slowly moving through gradient text */
+.flow-text {
+  background-image: linear-gradient(90deg, #db2777, #7c3aed, #2563eb, #db2777);
+  background-size: 300% 100%;
+  animation: flow 9s linear infinite;
+}
+@keyframes flow { to { background-position: -300% 0; } }
+
+/* Rings around the main cube */
+.orbit-ring {
+  transform-style: preserve-3d;
+  position: absolute;
+  inset: var(--in);
+  border-radius: 50%;
+  border: 2px solid rgba(129, 140, 248, 0.45);
+  pointer-events: none;
+  animation: orbit var(--t) linear infinite;
+}
+.orbit-ring::before,
+.orbit-ring::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 13px;
+  height: 13px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 14px var(--dot);
+  transform: rotateX(90deg);
+}
+/* A second disc at a right angle, so the dot looks round from every side */
+.orbit-ring::after { transform: rotateX(90deg) rotateY(90deg); }
+@keyframes orbit {
+  from { transform: var(--tilt) rotateZ(0deg); }
+  to { transform: var(--tilt) rotateZ(360deg); }
+}
+
+.strip { animation: strip 38s linear infinite; }
+.strip:hover { animation-play-state: paused; }
+.strip-fade { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+@keyframes strip { to { transform: translateX(-50%); } }
+
+.tilt {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.18s ease-out;
+}
+.tilt::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  background: radial-gradient(420px circle at var(--gx) var(--gy), #38bdf8, #a855f7 45%, #f472b6 75%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tilt:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring { transform: var(--tilt); }
+  .strip { width: 100%; }
+  .strip ul { flex-wrap: wrap; justify-content: center; row-gap: 12px; flex-shrink: 1; }
+  .strip-copy { display: none; }
+  .tilt { transform: none; }
+}
